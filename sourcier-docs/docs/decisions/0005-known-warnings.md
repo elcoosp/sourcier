@@ -42,6 +42,11 @@ line:
 }
 ```
 
+**Update 2026-12-23:** the override has been dropped from the lockfile and
+is no longer declared anywhere. The `@napi-rs/wasm-runtime` /
+`@astrojs/astro2tsx` resolver now picks a compatible `@emnapi/runtime` on its
+own, and `astro check` runs with 0 errors / 0 warnings / 0 hints without it.
+
 This is a dependency **fix**, not a warning suppression: with it, `astro
 check` runs and reports 0 errors / 0 warnings / 0 hints, and `astro build`
 behavior is unchanged. If a future `@napi-rs/wasm-runtime` / `@astrojs/

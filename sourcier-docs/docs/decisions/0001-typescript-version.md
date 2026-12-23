@@ -2,6 +2,9 @@
 
 **Status:** Accepted
 **Date:** 2026-11-07
+**Revised:** 2026-12-23 — re-confirmed on Astro 7.5.3 / `@astrojs/check` 0.9.12
+with TypeScript 7.1.2 (latest) still refused; pinned to the latest 6.x, and
+a Renovate rule holds the major back.
 
 ## Context
 
@@ -24,8 +27,15 @@ Pin `typescript` to the latest 6.x release (**6.0.3**, verified via
 `pnpm view typescript versions --json`) in `devDependencies`. Do not adopt
 the experimental `@astrojs/ts-content-mapper` path.
 
+`@astrojs/check@0.9.12` declares `typescript: ^5.0.0 || ^6.0.0` as a peer, so
+7.x is also an unmet peer, not just a runtime refusal. The `renovate.json`
+`packageRules` entry for `typescript` (`allowedVersions: "<7"`) keeps Renovate
+from re-proposing the major until the peer range widens.
+
 ## Consequences
 
 - `astro check` reports **0 errors, 0 warnings, 0 hints** on this project.
+- `typescript` reports as outdated in `pnpm outdated` by design. That is the
+  only acceptable outdated entry; anything else is a bug.
 - When Astro ships stable TypeScript 7 support, upgrade in one commit and
   re-run the full gate.
