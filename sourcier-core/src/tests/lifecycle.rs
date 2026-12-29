@@ -228,3 +228,22 @@ fn add_path_reports_invalid_utf8_without_registering() {
     files.finalize().expect("fits");
     assert!(files.get_id("valid.txt").is_some());
 }
+
+#[test]
+fn iterator_yields_nothing_and_hints_zero_until_finalization() {
+    let mut files = SourceFilesMap::<u16>::new();
+    files.add_file("a.rs", b"alpha\nbeta").expect("fits");
+
+    // Before finalization the iterator is empty and reports an exact zero
+    // instead of an unbounded upper hint.
+    {
+        let mut pending = files.iter();
+        assert_eq!(pending.size_hint(), (0, Some(0)));
+        assert!(pending.next().is_none());
+    }
+
+    files.finalize().expect("fits");
+    let entries: Vec<_> = files.iter().collect();
+    assert_eq!(entries.len(), 1);
+    assert_eq!(files.iter().size_hint(), (0, Some(1)));
+}

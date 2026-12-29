@@ -255,3 +255,18 @@ fn builder_reports_invalid_utf8_paths_without_registering() {
     assert_eq!(files.len(), 1);
     assert!(files.get_id("valid.txt").is_some());
 }
+
+#[test]
+fn builder_consuming_batch_registers_every_file() {
+    // The consuming form returns the builder, so the batch is registered
+    // before finalization and ids follow the sorted path order.
+    let files = SourceFilesBuilder::<u8>::new()
+        .add_files([("b.rs", b"beta".to_vec()), ("a.rs", b"alpha".to_vec())])
+        .expect("fits")
+        .finalize()
+        .expect("fits");
+
+    assert_eq!(files.len(), 2);
+    assert_eq!(files.get_content(1), Some(&b"alpha"[..]));
+    assert_eq!(files.get_content(2), Some(&b"beta"[..]));
+}
