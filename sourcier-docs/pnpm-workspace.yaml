@@ -1,10 +1,6 @@
-allowBuilds:
-  esbuild: true
-peerDependencyRules:
-  allowedVersions:
-    '@ascorbic/loader-utils>astro': '*'
 minimumReleaseAgeExclude:
   - "@elcoosp/*"
   - '@astrojs/runtime@0.1.2'
   - astro@7.4.13
 overrides:
+  '@ascorbic/loader-utils>astro:peer': '*'

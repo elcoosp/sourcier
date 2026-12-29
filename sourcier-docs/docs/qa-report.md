@@ -1,8 +1,17 @@
 # Visual QA Report — Sourcier documentation
 
-Final QA run against the production build (`astro build` → `astro preview` → `node scripts/qa-screenshots.mjs`).
+Final QA run against the production build. Since the move to
+`@elcoosp/docs-toolkit` the suite is `pnpm build` → `pnpm qa`
+(`docs-toolkit-qa-screenshots`, which serves `dist/` itself — no separate
+`astro preview` needed).
 
-**Automated result:** `QA PASSED — 18 routes × 2 viewports × 2 themes` (72 screenshots, zero failures). `pnpm build`, `pnpm check` and `pnpm lint` all exited 0 with zero warnings.
+**Automated result (2026-12-29, after the dependency refresh):**
+`QA PASSED — 48 routes × 2 viewports × 2 themes in 36.13s → 10 collage(s)`
+(192 captures, zero failures, `concurrency=8, sample=false`). `pnpm build`,
+`pnpm typecheck`, `pnpm lint`, `pnpm lint:code` and `pnpm fmt:check` all
+exited 0 with zero warnings. The per-route eyeball table below was recorded
+on the earlier 18-route pass; the automated sweep now covers every route
+including the `/fr/` translations.
 
 - Viewports: desktop 1440×900, mobile 390×844
 - Themes: light and dark, forced via `localStorage["starlight-theme"]` and verified against `document.documentElement.dataset.theme`

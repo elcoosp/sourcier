@@ -6,7 +6,7 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "typecheck": "astro check --minimumFails error",
+    "typecheck": "node scripts/typecheck-gate.mjs",
     "lint": "docs-toolkit-lint",
     "qa:components": "docs-toolkit-qa-components",
     "qa": "docs-toolkit-qa-screenshots",
