@@ -1,6 +1,6 @@
 minimumReleaseAgeExclude:
   - "@elcoosp/*"
-  - '@astrojs/runtime@0.1.2'
-  - astro@7.4.13
+  - '@astrojs/runtime@0.1.2 || 0.1.7'
+  - astro@7.4.13 || 7.5.5
 overrides:
   '@ascorbic/loader-utils>astro:peer': '*'

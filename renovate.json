@@ -10,6 +10,16 @@
         "typescript"
       ],
       "allowedVersions": "<7"
+    },
+    {
+      "description": "The MSRV job pins the rust-version declared in Cargo.toml; bumping it would stop the job from testing the claim.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchPackageNames": [
+        "rust"
+      ],
+      "enabled": false
     }
   ]
 }
